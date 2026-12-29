@@ -174,6 +174,28 @@ conda install -c conda-forge --strict-channel-priority mne
 ```sh
 uv pip install metabci[all]
 ```
+### Sharing SSVEP target settings
+
+The [target metadata example](demos/brainstim_demos/ssvep_targets.py) saves
+the sinusoidal frequencies, initial phases and stimulation time used by
+BrainStim. It reads the frequencies and phases back in the order of the
+analysis event labels. Try the 20-target grid from `stim_demo.py` without
+opening a display or loading an EEG dataset (Python 3.10+).
+
+```sh
+python -m pip install numpy sstim==0.5.1
+python demos/brainstim_demos/ssvep_targets.py
+```
+
+For your own experiment, call `save_targets(path, base, labels, freqs, phases, stim_time)`
+outside the presentation loop. Use a new `.ttl` file, a unique base URL ending in
+`/` that you control, and one string label per target. In the analysis, call
+`freqs, phases = load_targets(path, events)` with those labels in the order
+your analysis expects. Both arrays use BrainStim units (Hz and multiples of π).
+The [SSTIM](https://w3id.org/sstim) file stores phase in cycles. Validation
+downloads the pinned rules on first use. These settings describe the intended
+targets. They do not measure display timing or EEG response.
+
 ## Who are we?
 
 The MetaBCI project is carried out by researchers from
